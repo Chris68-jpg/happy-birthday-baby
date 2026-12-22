@@ -21,14 +21,14 @@
     .scene.closed { min-height:420px; display:grid; place-items:center; }
     .envelope-wrap { position:absolute; z-index:5; inset:0; display:grid; place-items:center; transition:opacity .7s ease, transform .7s ease, visibility 0s; }
     .envelope-wrap.opened { opacity:0; transform:translateY(-35px) scale(.96); pointer-events:none; visibility:hidden; transition:opacity .7s ease, transform .7s ease, visibility 0s .7s; }
-    .envelope { position:relative; width:min(88vw, 430px); height:260px; border:0; cursor:pointer; background:#e9bdc9; box-shadow:0 18px 38px rgba(90,43,64,.18); border-radius:4px; color:var(--ink); font:inherit; }
-    .envelope:before { content:""; position:absolute; inset:0; background:linear-gradient(135deg, #f2d7de 50%, #e8bec9 50%); clip-path:polygon(0 0,50% 58%,100% 0); z-index:2; transition:transform .6s ease; transform-origin:top; }
-    .envelope:after { content:""; position:absolute; inset:0; background:linear-gradient(35deg, #e5b8c5 50%, transparent 50%),linear-gradient(-35deg, #eac6d0 50%, transparent 50%); clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%); }
+    .envelope { position:relative; width:min(88vw, 430px); height:260px; border:0; cursor:pointer; background:linear-gradient(135deg,#ffc9d9,#f3c6e7 48%,#d8cafa); box-shadow:0 18px 38px rgba(90,43,64,.2); border-radius:8px; color:var(--ink); font:inherit; }
+    .envelope:before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,#ffe0e7 50%,#e9d9fc 50%); clip-path:polygon(0 0,50% 58%,100% 0); z-index:2; transition:transform .6s ease; transform-origin:top; }
+    .envelope:after { content:""; position:absolute; inset:0; background:linear-gradient(35deg,#efa9c4 50%,transparent 50%),linear-gradient(-35deg,#cbb8ed 50%,transparent 50%); clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%); }
     .envelope.open:before { transform:rotateX(180deg); z-index:0; }
     .envelope-label { position:absolute; z-index:3; top:56%; left:0; width:100%; transform:translateY(-50%); text-align:center; }
-    .envelope-label strong { display:block; font-size:31px; font-weight:400; color:#8f3f5b; }
+    .envelope-label strong { display:block; font-size:31px; font-weight:400; color:#a73f70; }
     .envelope-label small { display:block; margin-top:8px; color:#745663; font:11px system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
-    .envelope-label em { display:block; margin-top:17px; color:#78606a; font:italic 15px Georgia,serif; }
+    .envelope-label em { display:block; margin-top:17px; color:#765489; font:italic 15px Georgia,serif; }
     .seal { display:grid; place-items:center; width:38px; height:38px; position:absolute; z-index:4; top:55%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:#b44d70; color:#fff5f7; font-size:18px; box-shadow:0 2px 6px #9a4b6655; }
     .scene.closed .eyebrow,.scene.closed .card,.scene.closed .footer { display:none; }
     .balloon { position:fixed; z-index:6; bottom:-110px; width:48px; height:62px; border-radius:50% 50% 46% 46%; opacity:.9; animation:rise 7s ease-in forwards; pointer-events:none; }
@@ -49,11 +49,13 @@
     .love-note:after { content:"🌸"; position:absolute; top:10px; right:16px; font-size:37px; opacity:.62; pointer-events:none; }
     .love-note h2,.love-note ul { position:relative; z-index:1; }
     .love-note h2 { margin:0 0 14px; color:#9e3f61; font-size:27px; font-weight:400; }
+    .love-note h2:after { content:"  🌷🌼"; font-size:18px; white-space:nowrap; }
     .love-note ul { list-style:none; margin:0; padding:0; color:#55464f; font-size:16px; line-height:1.75; }
     .love-note li { margin:8px 0; }
     .love-note li:before { content:"♡"; color:#b44d70; margin-right:10px; }
     .gallery { margin:32px 0 0; }
     .gallery h2 { margin:0 0 7px; color:#9e3f61; font-size:29px; font-weight:400; }
+    .gallery h2:after { content:"  ✿"; color:#d65d84; }
     .gallery-intro { color:var(--muted); font:14px/1.6 system-ui,sans-serif; margin:0 0 17px; }
     .photo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
     .photo { margin:0; padding:7px 7px 11px; background:#fff; border:1px solid #efe2e3; box-shadow:0 5px 16px rgba(90,43,64,.08); transform:rotate(var(--tilt, -1deg)); }
@@ -82,12 +84,15 @@
     h1 span { background:linear-gradient(105deg,#cf4c75,#9b5aa2 60%,#df7656); background-clip:text; -webkit-background-clip:text; color:transparent; font-style:italic; }
     .salutation { font-size:19px; margin:0 0 16px; }
     .letter { position:relative; isolation:isolate; font-size:clamp(16px, 2.5vw, 18px); line-height:1.85; color:#55464f; }
-    .letter:before { content:""; position:absolute; z-index:-1; inset:-8px -10px; border-radius:8px; background:url('harriet-1.png') center 34% / cover no-repeat; opacity:.14; filter:saturate(.9); pointer-events:none; }
+    .letter:before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:12%; width:76%; border-radius:48% / 42%; background:url('harriet-1.png') center 30% / cover no-repeat; opacity:.12; filter:saturate(1.15) sepia(.08); pointer-events:none; }
     .letter p { margin:0 0 17px; }
+    .letter .salutation { color:#b64d77; font-style:italic; }
+    .letter .birthday-greeting { color:#bd4775; font-weight:700; background:linear-gradient(transparent 63%,#ffe0ed 63%); }
+    .letter .thankful { color:#7954a0; }
     .wish { color:#9e3f61; font-style:italic; }
     .signoff { margin-top:28px !important; }
     .signature { color:var(--rose); font-size:31px; font-style:italic; margin:3px 0 0 !important; }
-    .flower-border { margin:0 0 18px; text-align:center; font-size:23px; letter-spacing:.2em; line-height:1.5; }
+    .flower-border { margin:0 0 22px; text-align:center; font-size:30px; letter-spacing:.18em; line-height:1.5; filter:saturate(1.15); }
     .footer { display:flex; justify-content:center; align-items:center; gap:9px; margin-top:24px; color:#927e87; font:11px/1.5 system-ui,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
     .footer:before,.footer:after { content:""; width:32px; height:1px; background:#d7b7c1; }
     .heart { color:#bb5675; font-size:13px; }
@@ -115,8 +120,8 @@
       <h1 id="title">Happy birthday,<br><span>Harriet</span></h1>
       <div class="letter">
         <p class="salutation">My dear Harriet,</p>
-        <p>Happy 19th birthday, my love! 🥳 Enjoy your day to the fullest na ikubambe kabisaa — you deserve all the happiness, laughter, good food, and birthday love in the world.</p>
-        <p>Thank you for all the laughter and smiles you give me every day. I really enjoy your company; even the simplest moments feel special when I’m with you. I love talking with you, laughing with you, and just getting to spend time by your side. 💕</p>
+        <p><span class="birthday-greeting">Happy 19th birthday, my love! 🥳</span> Enjoy your day to the fullest na ikubambe kabisaa — you deserve all the happiness, laughter, good food, and birthday love in the world.</p>
+        <p class="thankful">Thank you for all the laughter and smiles you give me every day. I really enjoy your company; even the simplest moments feel special when I’m with you. I love talking with you, laughing with you, and just getting to spend time by your side. 💕</p>
         <p>And I’m sorry for always disturbing you when I’m with you 😅 I know I can be a bit much sometimes, but it’s only because I enjoy being around you so much. Thank you for putting up with me and for being so lovely.</p>
         <p class="wish">I hope 19 brings you beautiful memories, exciting adventures, and so many reasons to smile — and plenty of chances to enjoy the things you love, especially basketball 🏀. Keep being your wonderful self, Harriet — I’m always rooting for you.</p>
         <p>Have the best birthday, my love. I’m so happy I get to celebrate you. Love you lots! ❤️</p>
